@@ -91,12 +91,12 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   height: auto;
   width: auto;
   opacity: .92;
-  filter: drop-shadow(0 3px 0 rgba(28, 36, 51, .06));
+  filter: drop-shadow(0 3px 0 rgba(60, 130, 190, .18));
   animation: drift 42s ease-in-out infinite alternate;
 }
-.cloudA { width: 124px; top: 66px; left: 30%; animation-duration: 56s; }
-.cloudB { width: 96px; top: 92px; left: 55%; animation-duration: 47s; animation-delay: -12s; opacity: .82; }
-.cloudC { width: 74px; top: 108px; left: 17%; animation-duration: 64s; animation-delay: -22s; opacity: .7; }
+.cloudA { width: 118px; top: 78px; left: 26%; animation-duration: 56s; }
+.cloudB { width: 92px; top: 104px; left: 45%; animation-duration: 47s; animation-delay: -12s; opacity: .92; }
+.cloudC { width: 72px; top: 120px; left: 14%; animation-duration: 64s; animation-delay: -22s; opacity: .82; }
 @keyframes drift { from { transform: translateX(-26px); } to { transform: translateX(30px); } }
 
 .hill {
@@ -1162,11 +1162,11 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 }
 
 @media (max-width: 420px) {
-  .pxClock { --px: 5.2px; }
-  .pxGroup.sec { --px: 3.6px; }
+  .pxClock { --px: 5.6px; }
+  .pxGroup.sec { --px: 4.3px; }
   .wxHours { gap: 4px; }
-  .tabs { gap: 4px; }
-  .tab { padding: 5px 7px; font-size: 11.5px; letter-spacing: -.03em; }
+  .tabs { gap: 3px; }
+  .tab { padding: 4px 6px; font-size: 11px; letter-spacing: -.04em; }
   .brand { padding: 3px 10px 3px 7px; }
   .brandName { font-size: 16px; }
   .roundBtn { width: 36px; height: 36px; font-size: 15px; }
