@@ -13,8 +13,15 @@
 </head>
 <body>
   <div class="row">
-    <iframe id="desk" src="./?preview=day&v=preview" title="데스크톱 미리보기"></iframe>
-    <iframe id="mob" src="./?preview=day&v=preview" title="모바일 미리보기"></iframe>
+    <iframe id="desk" src="about:blank" title="데스크톱 미리보기"></iframe>
+    <iframe id="mob" src="about:blank" title="모바일 미리보기"></iframe>
   </div>
+  <script>
+    (function () {
+      var q = './?preview=day&shot=' + Date.now();
+      document.getElementById('desk').src = q;
+      document.getElementById('mob').src = q;
+    })();
+  </script>
 </body>
 </html>
