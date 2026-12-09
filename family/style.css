@@ -1112,9 +1112,9 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   .brand { padding: 4px 12px 4px 8px; }
   .roundBtn { width: 38px; height: 38px; font-size: 16px; }
   .heroMain { gap: 10px; margin-top: 8px; }
-  .pxClock { --px: 6.4px; gap: 6px; }
-  .pxGroup { gap: 5px; }
-  .pxGroup.sec { --px: 4.4px; }
+  .pxClock { --px: 6.6px; gap: 7px; filter: drop-shadow(1.5px 1.5px 0 rgba(255, 255, 255, .75)); }
+  .pxGroup { gap: 6px; }
+  .pxGroup.sec { --px: 5px; }
   .pxColon { gap: calc(var(--px) * 1.2); }
   .dateChip { font-size: 13px; margin-top: 8px; padding: 3px 11px; }
   .wxCard { padding: 11px 12px 11px; }
@@ -1162,8 +1162,8 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 }
 
 @media (max-width: 420px) {
-  .pxClock { --px: 5.6px; }
-  .pxGroup.sec { --px: 4.3px; }
+  .pxClock { --px: 6.6px; }
+  .pxGroup.sec { --px: 5px; }
   .wxHours { gap: 4px; }
   .tabs { gap: 3px; }
   .tab { padding: 4px 6px; font-size: 11px; letter-spacing: -.04em; }
