@@ -847,7 +847,7 @@
     var list = $('schoolList');
     if (list) {
       list.innerHTML = MISSIONS.map(function (m) {
-        return '<li class="' + (missionDone(m.id) ? 'done' : '') + '"><input type="checkbox" data-mission="' + m.id + '"' + (missionDone(m.id) ? ' checked' : '') + ' aria-label="' + m.label + '"><span class="mEmoji">' + m.emoji + '</span><span class="mLabel">' + m.label + '</span></li>';
+        return '<li class="' + (missionDone(m.id) ? 'done' : '') + '"><label><input type="checkbox" data-mission="' + m.id + '"' + (missionDone(m.id) ? ' checked' : '') + ' aria-label="' + m.label + '"><span class="mEmoji">' + m.emoji + '</span><span class="mLabel">' + m.label + '</span></label></li>';
       }).join('');
     }
     var info = schoolInfo();
@@ -872,7 +872,7 @@
     var all = done === MISSIONS.length;
     var pct = S.schoolTest ? (done / MISSIONS.length) : info.pct;
     $('slMissions').innerHTML = MISSIONS.map(function (m) {
-      return '<li class="' + (missionDone(m.id) ? 'done' : '') + '"><input type="checkbox" data-mission="' + m.id + '"' + (missionDone(m.id) ? ' checked' : '') + ' aria-label="' + m.label + '"><span class="mEmoji">' + m.emoji + '</span><span class="mLabel">' + m.label + '</span></li>';
+      return '<li class="' + (missionDone(m.id) ? 'done' : '') + '"><label><input type="checkbox" data-mission="' + m.id + '"' + (missionDone(m.id) ? ' checked' : '') + ' aria-label="' + m.label + '"><span class="mEmoji">' + m.emoji + '</span><span class="mLabel">' + m.label + '</span></label></li>';
     }).join('');
     $('slTitle').textContent = all ? '다 했어! 출발하자!' : (S.ui.kind ? '천천히 해도 괜찮아' : '같이 하자!');
     $('slBar').style.width = (pct * 100).toFixed(1) + '%';

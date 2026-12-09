@@ -90,15 +90,15 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 
 .cloud {
   position: absolute;
-  height: 34px;
+  height: auto;
   width: auto;
   opacity: .92;
   filter: drop-shadow(0 3px 0 rgba(28, 36, 51, .06));
   animation: drift 42s ease-in-out infinite alternate;
 }
-.cloudA { width: 150px; top: 14px; left: 26%; animation-duration: 56s; }
-.cloudB { width: 112px; top: 6px; left: 55%; animation-duration: 47s; animation-delay: -12s; opacity: .82; }
-.cloudC { width: 88px; top: 62px; left: 12%; animation-duration: 64s; animation-delay: -22s; opacity: .65; }
+.cloudA { width: 132px; top: 12px; left: 26%; animation-duration: 56s; }
+.cloudB { width: 100px; top: 6px; left: 55%; animation-duration: 47s; animation-delay: -12s; opacity: .82; }
+.cloudC { width: 78px; top: 56px; left: 12%; animation-duration: 64s; animation-delay: -22s; opacity: .7; }
 @keyframes drift { from { transform: translateX(-26px); } to { transform: translateX(30px); } }
 
 .hill {
@@ -761,10 +761,14 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 .schoolCard, .birthdayCard, .cleanTodayCard { margin-bottom: 16px; }
 .missionList { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
 .missionList li {
-  display: flex; align-items: center; gap: 8px;
   border: 2px solid var(--ink); border-radius: 12px;
-  padding: 8px 10px; background: #F8FBFF;
+  background: #F8FBFF;
   font-size: 13px; font-weight: 800;
+  overflow: hidden;
+}
+.missionList label {
+  display: flex; align-items: center; gap: 8px;
+  width: 100%; padding: 9px 10px; cursor: pointer;
 }
 .missionList input[type="checkbox"] { appearance: none; -webkit-appearance: none; width: 22px; height: 22px; flex: 0 0 22px; border: 2px solid var(--ink); border-radius: 7px; background: #fff; display: grid; place-items: center; margin: 0; }
 .missionList input[type="checkbox"]:checked { background: var(--green); }
@@ -954,19 +958,24 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 .slProgress { position: relative; padding-bottom: 26px; }
 .slBar { height: 24px; border: 3px solid var(--ink); border-radius: 999px; background: #F1F5FB; overflow: hidden; }
 .slBar i { display: block; height: 100%; width: 0; background: repeating-linear-gradient(90deg, var(--green) 0 10px, #64DB97 10px 20px); transition: width .5s linear; }
-.slChick { position: absolute; left: 0; bottom: 0; font-size: 26px; transform: translateX(-4px); transition: left .5s linear; }
+.slChick { position: absolute; left: 0; bottom: 0; font-size: 26px; transform: translateX(-4px); transition: left .5s linear; animation: bob 1.6s ease-in-out infinite; }
 .slSchool { position: absolute; right: -4px; bottom: 0; font-size: 26px; }
 .slMissions { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .slMissions li {
-  display: flex; align-items: center; gap: 9px;
   border: 2.5px solid var(--ink); border-radius: 14px;
-  padding: 10px 11px; background: #F8FBFF;
+  background: #F8FBFF;
   font-size: 15px; font-weight: 900;
-  animation: bob 2.4s ease-in-out infinite;
+  overflow: hidden;
+  animation: popIn .32s cubic-bezier(.2, 1.5, .4, 1) backwards;
 }
-.slMissions li:nth-child(2) { animation-delay: .3s; }
-.slMissions li:nth-child(3) { animation-delay: .6s; }
-.slMissions li:nth-child(4) { animation-delay: .9s; }
+.slMissions li:nth-child(2) { animation-delay: .06s; }
+.slMissions li:nth-child(3) { animation-delay: .12s; }
+.slMissions li:nth-child(4) { animation-delay: .18s; }
+.slMissions label {
+  display: flex; align-items: center; gap: 9px;
+  width: 100%; padding: 10px 11px; cursor: pointer;
+}
+@keyframes popIn { from { transform: scale(.92); opacity: 0; } to { transform: none; opacity: 1; } }
 .slMissions li.done { background: #E4FAEE; }
 .slMissions li .mEmoji { font-size: 24px; }
 .slMissions li .mLabel { flex: 1; }
