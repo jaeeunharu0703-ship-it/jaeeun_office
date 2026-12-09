@@ -120,14 +120,6 @@
     var ev = load(K.events, null);
     if (!Array.isArray(ev)) {
       ev = SEED_EVENTS.map(function (e) { return Object.assign({}, e); });
-      var oldEv = load('fam.v1.events', null);
-      if (Array.isArray(oldEv)) {
-        oldEv.forEach(function (o) {
-          if (!o || !o.date || !o.title) return;
-  var dup = ev.some(function (e) { return e.date === o.date && e.who === (o.who || '가족'); });
-          if (!dup) ev.push({ id: o.id || uid('ev'), date: o.date, endDate: o.endDate || '', time: o.time || '', title: o.title, who: o.who || '가족' });
-        });
-      }
       save(K.events, ev);
     }
 
