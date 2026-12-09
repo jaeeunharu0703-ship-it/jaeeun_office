@@ -515,6 +515,7 @@
       if (ds === S.picked) btn.classList.add('picked');
       btn.setAttribute('data-act', 'pickDay');
       btn.setAttribute('data-date', ds);
+      btn.setAttribute('aria-label', (m + 1) + '월 ' + d + '일 일정 보기');
       var evs = eventsOn(ds);
       var whos = [];
       evs.forEach(function (e) { if (whos.indexOf(e.who) < 0) whos.push(e.who); });
