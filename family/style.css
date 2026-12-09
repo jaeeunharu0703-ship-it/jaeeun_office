@@ -1108,6 +1108,7 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 
 @media (max-width: 767px) {
   .heroInner { padding: 8px 11px 13px; }
+  .cloud { display: none; }
   .brandName { font-size: 17px; }
   .brand { padding: 4px 12px 4px 8px; }
   .roundBtn { width: 38px; height: 38px; font-size: 16px; }
