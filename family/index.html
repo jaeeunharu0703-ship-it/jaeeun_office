@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>우리 집 · 가족 대시보드</title>
+<meta name="theme-color" content="#FFF7EE">
+<meta name="description" content="거실 태블릿에 켜 두는 우리 집 가족 보드">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="우리 집">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" type="image/png" href="../favicon-32.png">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <span class="brandEmoji" aria-hidden="true">🏡</span>
+    <div class="brandText">
+      <h1>우리 집</h1>
+      <p class="brandSub">가족 대시보드</p>
+    </div>
+  </div>
+  <div class="toggles">
+    <button class="tgl" id="soundBtn" type="button" aria-label="소리 켜기 끄기" title="소리">🔊</button>
+    <button class="tgl" id="themeBtn" type="button" aria-label="낮 모드 밤 모드 바꾸기" title="낮 / 밤">🌙</button>
+  </div>
+</header>
+
+<main class="board">
+
+  <!-- 1. 시계 & 날씨 -->
+  <section class="card clock" id="clockCard" aria-label="시계와 날씨">
+    <div class="clockTop">
+      <div class="timeLine">
+        <span class="time" id="clockHM">--:--</span>
+        <span class="timeSec" id="clockSec">--</span>
+      </div>
+      <div class="dateLine" id="dateLine">불러오는 중</div>
+    </div>
+    <div class="wxRow">
+      <div class="wxIcon" id="wxIcon" aria-hidden="true">⛅</div>
+      <div class="wxMain">
+        <div class="wxTemp"><span id="wxTemp">–</span><i>°</i></div>
+        <div class="wxDesc" id="wxDesc">날씨 불러오는 중…</div>
+      </div>
+      <div class="wxSide">
+        <div class="wxPlace">📍 내손동</div>
+        <div class="wxRange"><span>최고 <b id="wxMax">–°</b></span><span>최저 <b id="wxMin">–°</b></span></div>
+        <div class="wxAt" id="wxAt"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 우리 집 일정 -->
+  <section class="card sched" aria-label="우리 집 일정">
+    <header class="cardHead">
+      <h2>우리 집 일정</h2>
+      <button class="miniBtn" id="evAddBtn" type="button">+ 추가</button>
+    </header>
+    <div class="todayBox" id="todayBox"></div>
+    <div class="evScroll">
+      <div class="secLabel">다가오는 일정</div>
+      <ul class="evList" id="evList"></ul>
+    </div>
+    <form class="evForm" id="evForm" hidden autocomplete="off">
+      <div class="evFormHead">일정 추가</div>
+      <input name="title" id="evTitle" placeholder="일정 이름" maxlength="30" required>
+      <div class="evFormRow">
+        <label class="fld"><span>날짜</span><input type="date" name="date" id="evDate" required></label>
+        <label class="fld"><span>시간</span><input type="time" name="time"></label>
+      </div>
+      <div class="evFormRow">
+        <label class="fld"><span>여러 날이면 종료일</span><input type="date" name="endDate"></label>
+        <label class="fld"><span>장소</span><input name="place" placeholder="선택" maxlength="14"></label>
+      </div>
+      <div class="evFormBtns">
+        <button type="button" class="btn ghost" id="evCancel">취소</button>
+        <button type="submit" class="btn">저장</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- 3. 윤서 미션 & 칠뜩이 -->
+  <section class="card mission" aria-label="윤서 오늘의 미션과 칭찬 스티커">
+    <header class="cardHead">
+      <h2>윤서의 오늘 미션</h2>
+      <div class="stickerBadge" title="칭찬 스티커"><span class="sbStar">⭐</span><b id="stickerNum">0</b></div>
+    </header>
+
+    <div class="dogZone">
+      <div class="dogWrap" id="dogWrap" role="button" tabindex="0" aria-label="칠뜩이 쓰다듬기">
+        <div class="dogBubble" id="dogBubble">같이 힘내자!</div>
+        <svg class="dogSvg" viewBox="0 0 200 200" aria-hidden="true">
+          <ellipse class="dogShadow" cx="100" cy="188" rx="54" ry="8"/>
+          <g class="dogTail">
+            <path d="M140 168 C166 166 176 142 168 124 C163 112 150 116 152 128 C156 146 146 154 136 156 Z" fill="#DFAE7E" stroke="#C99468" stroke-width="2.5"/>
+            <animateTransform attributeName="transform" type="rotate" values="7 140 168;-14 140 168;7 140 168" dur="1.5s" repeatCount="indefinite"/>
+          </g>
+          <ellipse class="dogBody" cx="100" cy="158" rx="45" ry="33" fill="#FFF4E3" stroke="#EDD3B4" stroke-width="2.5"/>
+          <ellipse cx="100" cy="164" rx="23" ry="19" fill="#FFFBF3"/>
+          <ellipse cx="79" cy="183" rx="15" ry="9" fill="#FFF8EC" stroke="#EDD3B4" stroke-width="2.5"/>
+          <ellipse cx="121" cy="183" rx="15" ry="9" fill="#FFF8EC" stroke="#EDD3B4" stroke-width="2.5"/>
+          <ellipse class="dogEarL" cx="46" cy="92" rx="16" ry="34" fill="#DFAE7E" stroke="#C99468" stroke-width="2.5" transform="rotate(14 46 92)"/>
+          <ellipse class="dogEarR" cx="154" cy="92" rx="16" ry="34" fill="#DFAE7E" stroke="#C99468" stroke-width="2.5" transform="rotate(-14 154 92)"/>
+          <ellipse cx="100" cy="90" rx="54" ry="48" fill="#FFF6E9" stroke="#EDD3B4" stroke-width="2.5"/>
+          <path d="M56 66 C70 48 96 44 108 54 C120 44 146 52 148 74 C132 66 116 70 108 78 C96 66 72 62 56 66 Z" fill="#F5DCC0" opacity=".55"/>
+          <ellipse cx="100" cy="112" rx="26" ry="17" fill="#FFEEDC"/>
+          <g class="eyesOpen">
+            <circle cx="79" cy="90" r="8" fill="#4A3B31"/>
+            <circle cx="121" cy="90" r="8" fill="#4A3B31"/>
+            <circle cx="82" cy="87" r="2.6" fill="#fff"/>
+            <circle cx="124" cy="87" r="2.6" fill="#fff"/>
+          </g>
+          <g class="eyesHappy">
+            <path d="M70 92 q9 -11 18 0" fill="none" stroke="#4A3B31" stroke-width="4.4" stroke-linecap="round"/>
+            <path d="M112 92 q9 -11 18 0" fill="none" stroke="#4A3B31" stroke-width="4.4" stroke-linecap="round"/>
+          </g>
+          <circle class="cheek" cx="66" cy="108" r="7.5" fill="#FFB3C6" opacity="0"/>
+          <circle class="cheek" cx="134" cy="108" r="7.5" fill="#FFB3C6" opacity="0"/>
+          <path d="M92 103 q8 -6 16 0 q3 8 -8 10 q-11 -2 -8 -10 z" fill="#4A3B31"/>
+          <path d="M100 113 v5 M100 118 q-8 8 -14 1 M100 118 q8 8 14 1" fill="none" stroke="#8A6A55" stroke-width="3" stroke-linecap="round"/>
+          <ellipse class="tongue" cx="100" cy="126" rx="6.5" ry="5.5" fill="#FF8FA8" opacity="0"/>
+        </svg>
+      </div>
+      <div class="dogMeta">
+        <span class="dogName">칠뜩이</span>
+        <span class="dogLv" id="dogLv">Lv.1</span>
+      </div>
+    </div>
+
+    <ul class="missionList" id="missionList"></ul>
+
+    <div class="missionFoot">
+      <span class="missionProg" id="missionProg">0 / 5</span>
+      <button class="miniBtn" id="missionEditBtn" type="button">미션 편집</button>
+    </div>
+  </section>
+
+  <!-- 4. 거실 미술관 -->
+  <section class="card gallery" aria-label="거실 미술관">
+    <header class="cardHead">
+      <h2>거실 미술관</h2>
+      <label class="miniBtn" id="artAddBtn" for="artFile" role="button" tabindex="0">+ 그림 올리기</label>
+    </header>
+    <div class="frameWrap">
+      <div class="frame">
+        <div class="frameArt" id="artStage"></div>
+      </div>
+      <button class="artNav prev" id="artPrev" type="button" aria-label="이전 그림">‹</button>
+      <button class="artNav next" id="artNext" type="button" aria-label="다음 그림">›</button>
+      <div class="artCount" id="artCount">1 / 1</div>
+    </div>
+    <div class="artCaption">
+      <input class="artTitle" id="artTitle" maxlength="24" placeholder="그림 제목 (눌러서 적기)" aria-label="그림 제목">
+      <button class="artDel" id="artDel" type="button" aria-label="이 그림 지우기">🗑</button>
+    </div>
+    <input type="file" id="artFile" accept="image/*" class="fileInput" aria-label="그림 사진 고르기">
+  </section>
+
+  <!-- 5. 오늘의 메뉴 -->
+  <section class="card menuCard" aria-label="오늘의 메뉴">
+    <header class="cardHead">
+      <h2>오늘의 메뉴</h2>
+      <span class="menuDate" id="menuDate"></span>
+    </header>
+    <div class="meals">
+      <label class="meal">
+        <span class="mealK">🌅 아침</span>
+        <input class="mealI" data-meal="breakfast" placeholder="메뉴를 적어 주세요" maxlength="40">
+      </label>
+      <label class="meal">
+        <span class="mealK">☀️ 점심</span>
+        <input class="mealI" data-meal="lunch" placeholder="메뉴를 적어 주세요" maxlength="40">
+      </label>
+      <label class="meal">
+        <span class="mealK">🌙 저녁</span>
+        <input class="mealI" data-meal="dinner" placeholder="메뉴를 적어 주세요" maxlength="40">
+      </label>
+    </div>
+    <div class="menuHint">칸을 누르면 바로 고칠 수 있어요</div>
+  </section>
+
+</main>
+
+<!-- 미션 편집 -->
+<div class="modal" id="missionModal" hidden>
+  <div class="modalCard">
+    <h3>미션 편집</h3>
+    <p class="modalSub">우리 윤서에게 맞게 바꿔 주세요</p>
+    <div class="editList" id="missionEditList"></div>
+    <button class="miniBtn wide" id="missionAddRow" type="button">+ 미션 추가</button>
+    <div class="modalBtns">
+      <button class="btn ghost" id="missionCancel" type="button">취소</button>
+      <button class="btn" id="missionSave" type="button">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- 레벨업 축하 -->
+<div class="overlay" id="levelUp" hidden>
+  <div class="luCard">
+    <div class="luDog" id="luDog"></div>
+    <div class="luTitle">레벨 업!</div>
+    <div class="luSub">칠뜩이가 <b>Lv.<span id="luLv">2</span></b>가 되었어요 🎉</div>
+    <button class="btn" id="luClose" type="button">좋아!</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="app.js?v=1"></script>
+</body>
+</html>
