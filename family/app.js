@@ -884,11 +884,13 @@
   function openSchool(test) {
     S.schoolTest = !!test;
     $('schoolLock').hidden = false;
+    document.body.classList.add('lock-on');
     renderSchoolLock();
   }
   function closeSchool() {
     $('schoolLock').hidden = true;
     S.schoolTest = false;
+    document.body.classList.remove('lock-on');
   }
   function toggleMission(id, on) {
     var i = S.school.done.indexOf(id);
@@ -994,6 +996,7 @@
       el.classList.remove('peek');
       S.peekUntil = 0;
     }
+    document.body.classList.toggle('night-on', !el.hidden);
     if (!el.hidden) {
       if (S.peekUntil && Date.now() > S.peekUntil) {
         S.peekUntil = 0;

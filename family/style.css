@@ -42,6 +42,8 @@ html, body {
   min-height: 100%;
 }
 
+body.night-on, body.lock-on { overflow: hidden; }
+
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard",
     "Malgun Gothic", "Noto Sans KR", "Segoe UI", sans-serif;
@@ -77,14 +79,10 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 
 .sunPx {
   position: absolute;
-  left: 1.8%;
-  top: 68px;
-  width: 52px; height: 52px;
-  background: var(--yellow);
-  clip-path: polygon(25% 0, 75% 0, 75% 12.5%, 87.5% 12.5%, 87.5% 25%, 100% 25%, 100% 75%,
-    87.5% 75%, 87.5% 87.5%, 75% 87.5%, 75% 100%, 25% 100%, 25% 87.5%, 12.5% 87.5%,
-    12.5% 75%, 0 75%, 0 25%, 12.5% 25%, 12.5% 12.5%, 25% 12.5%);
-  filter: drop-shadow(3px 3px 0 rgba(28, 36, 51, .28));
+  left: 1.6%;
+  top: 64px;
+  width: 56px; height: 56px;
+  filter: drop-shadow(3px 3px 0 rgba(28, 36, 51, .22));
   opacity: .95;
 }
 
