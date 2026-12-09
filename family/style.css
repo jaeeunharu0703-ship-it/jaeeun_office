@@ -94,9 +94,9 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   filter: drop-shadow(0 3px 0 rgba(28, 36, 51, .06));
   animation: drift 42s ease-in-out infinite alternate;
 }
-.cloudA { width: 132px; top: 12px; left: 26%; animation-duration: 56s; }
-.cloudB { width: 100px; top: 6px; left: 55%; animation-duration: 47s; animation-delay: -12s; opacity: .82; }
-.cloudC { width: 78px; top: 56px; left: 12%; animation-duration: 64s; animation-delay: -22s; opacity: .7; }
+.cloudA { width: 124px; top: 66px; left: 30%; animation-duration: 56s; }
+.cloudB { width: 96px; top: 92px; left: 55%; animation-duration: 47s; animation-delay: -12s; opacity: .82; }
+.cloudC { width: 74px; top: 108px; left: 17%; animation-duration: 64s; animation-delay: -22s; opacity: .7; }
 @keyframes drift { from { transform: translateX(-26px); } to { transform: translateX(30px); } }
 
 .hill {
@@ -1107,11 +1107,11 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 }
 
 @media (max-width: 767px) {
-  .heroInner { padding: 10px 12px 16px; }
+  .heroInner { padding: 8px 11px 13px; }
   .brandName { font-size: 17px; }
   .brand { padding: 4px 12px 4px 8px; }
   .roundBtn { width: 38px; height: 38px; font-size: 16px; }
-  .heroMain { gap: 12px; margin-top: 10px; }
+  .heroMain { gap: 10px; margin-top: 8px; }
   .pxClock { --px: 6.4px; gap: 6px; }
   .pxGroup { gap: 5px; }
   .pxGroup.sec { --px: 4.4px; }
@@ -1162,11 +1162,22 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 }
 
 @media (max-width: 420px) {
-  .pxClock { --px: 5.4px; }
-  .pxGroup.sec { --px: 3.8px; }
+  .pxClock { --px: 5.2px; }
+  .pxGroup.sec { --px: 3.6px; }
   .wxHours { gap: 4px; }
-  .tabs { gap: 6px; }
-  .tab { padding: 5px 10px; font-size: 12.5px; }
+  .tabs { gap: 4px; }
+  .tab { padding: 5px 7px; font-size: 11.5px; letter-spacing: -.03em; }
+  .brand { padding: 3px 10px 3px 7px; }
+  .brandName { font-size: 16px; }
+  .roundBtn { width: 36px; height: 36px; font-size: 15px; }
+  .wxCard { padding: 10px 10px 10px; }
+  .wxIcon { font-size: 27px; }
+  .wxTemp b { font-size: 23px; }
+  .airBadge { font-size: 10px; padding: 1.5px 7px; }
+  .airBadge b { font-size: 11px; }
+  .wxHour { padding: 2px 0 3px; }
+  .wxHour i { font-size: 14px; margin: 0; }
+  .wxTip { padding: 4px 7px; font-size: 10.5px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
