@@ -77,9 +77,9 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 
 .sunPx {
   position: absolute;
-  left: 3.2%;
-  top: 12px;
-  width: 62px; height: 62px;
+  left: 1.8%;
+  top: 68px;
+  width: 52px; height: 52px;
   background: var(--yellow);
   clip-path: polygon(25% 0, 75% 0, 75% 12.5%, 87.5% 12.5%, 87.5% 25%, 100% 25%, 100% 75%,
     87.5% 75%, 87.5% 87.5%, 75% 87.5%, 75% 100%, 25% 100%, 25% 87.5%, 12.5% 87.5%,
@@ -96,9 +96,9 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   filter: drop-shadow(0 3px 0 rgba(28, 36, 51, .06));
   animation: drift 42s ease-in-out infinite alternate;
 }
-.cloudA { width: 152px; top: 16px; left: 26%; animation-duration: 56s; }
-.cloudB { width: 118px; top: 8px; left: 55%; animation-duration: 47s; animation-delay: -12s; opacity: .8; }
-.cloudC { width: 92px; top: 60px; left: 12%; animation-duration: 64s; animation-delay: -22s; opacity: .7; }
+.cloudA { width: 150px; top: 14px; left: 26%; animation-duration: 56s; }
+.cloudB { width: 112px; top: 6px; left: 55%; animation-duration: 47s; animation-delay: -12s; opacity: .82; }
+.cloudC { width: 88px; top: 62px; left: 12%; animation-duration: 64s; animation-delay: -22s; opacity: .65; }
 @keyframes drift { from { transform: translateX(-26px); } to { transform: translateX(30px); } }
 
 .hill {
@@ -108,12 +108,13 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   filter: drop-shadow(0 -3px 0 rgba(28, 36, 51, .10));
 }
 .hillA {
-  left: -4%; width: 42%; height: 54px;
+  left: -4%; width: 42%; height: 50px;
+  background: #57C273;
   clip-path: polygon(0 100%, 0 62%, 8% 62%, 8% 44%, 20% 44%, 20% 30%, 34% 30%, 34% 44%, 46% 44%, 46% 58%, 62% 58%, 62% 72%, 74% 72%, 74% 86%, 88% 86%, 88% 94%, 100% 94%, 100% 100%);
 }
 .hillB {
-  right: -2%; width: 34%; height: 40px;
-  background: #4FBE72;
+  right: -2%; width: 34%; height: 38px;
+  background: #45B168;
   clip-path: polygon(0 100%, 0 84%, 10% 84%, 10% 62%, 24% 62%, 24% 48%, 40% 48%, 40% 62%, 54% 62%, 54% 74%, 70% 74%, 70% 86%, 84% 86%, 84% 94%, 100% 94%, 100% 100%);
 }
 
@@ -196,6 +197,8 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 .tab.on { background: var(--yellow); }
 
 .hudTools { display: flex; gap: 8px; flex: 0 0 auto; }
+
+@media (max-width: 980px) { .sunPx { display: none; } }
 .roundBtn {
   width: 42px; height: 42px;
   display: grid; place-items: center;
