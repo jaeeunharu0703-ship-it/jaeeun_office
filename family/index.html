@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="day">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>우리 집 · 가족 대시보드</title>
-<meta name="theme-color" content="#FFF7EE">
-<meta name="description" content="거실 태블릿에 켜 두는 우리 집 가족 보드">
+<meta name="theme-color" content="#6FCBFF">
+<meta name="description" content="거실 태블릿과 폰에서 함께 보는 우리 집 가족 보드">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -14,207 +14,368 @@
 <meta name="format-detection" content="telephone=no">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="icon" type="image/png" href="../favicon-32.png">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 
-<header class="top">
-  <div class="brand">
-    <span class="brandEmoji" aria-hidden="true">🏡</span>
-    <div class="brandText">
-      <h1>우리 집</h1>
-      <p class="brandSub">가족 대시보드</p>
-    </div>
+<header class="hero">
+  <div class="pixelSky" aria-hidden="true">
+    <div class="sunPx"></div>
+    <svg class="cloud cloudA" viewBox="0 0 72 28" shape-rendering="crispEdges"><rect x="8" y="10" width="48" height="14" fill="#ffffff"/><rect x="16" y="2" width="20" height="8" fill="#ffffff"/><rect x="44" y="6" width="14" height="6" fill="#ffffff"/><rect x="8" y="20" width="48" height="4" fill="#DDF2FF"/></svg>
+    <svg class="cloud cloudB" viewBox="0 0 72 28" shape-rendering="crispEdges"><rect x="4" y="12" width="52" height="12" fill="#ffffff"/><rect x="14" y="4" width="24" height="8" fill="#ffffff"/><rect x="4" y="20" width="52" height="4" fill="#DDF2FF"/></svg>
+    <svg class="cloud cloudC" viewBox="0 0 72 28" shape-rendering="crispEdges"><rect x="10" y="10" width="44" height="12" fill="#ffffff"/><rect x="20" y="2" width="18" height="8" fill="#ffffff"/><rect x="10" y="18" width="44" height="4" fill="#DDF2FF"/></svg>
+    <div class="hill hillA"></div>
+    <div class="hill hillB"></div>
+    <div class="grass"></div>
   </div>
-  <div class="toggles">
-    <button class="tgl" id="soundBtn" type="button" aria-label="소리 켜기 끄기" title="소리">🔊</button>
-    <button class="tgl" id="themeBtn" type="button" aria-label="낮 모드 밤 모드 바꾸기" title="낮 / 밤">🌙</button>
+
+  <div class="heroInner">
+    <div class="heroTop">
+      <div class="brand">
+        <span class="brandIcon" aria-hidden="true">🏡</span>
+        <span class="brandName">우리 집</span>
+        <span class="brandSub">가족 대시보드</span>
+      </div>
+
+      <nav class="tabs" id="tabs" aria-label="화면 고르기">
+        <button type="button" class="tab on" data-tab="home"><i aria-hidden="true">🏠</i>대시보드</button>
+        <button type="button" class="tab" data-tab="kids"><i aria-hidden="true">👧</i>아이별</button>
+        <button type="button" class="tab" data-tab="stickers"><i aria-hidden="true">⭐</i>스티커</button>
+        <button type="button" class="tab" data-tab="todos"><i aria-hidden="true">✅</i>할 일</button>
+        <button type="button" class="tab" data-tab="clean"><i aria-hidden="true">🧹</i>정리</button>
+        <button type="button" class="tab" data-tab="travel"><i aria-hidden="true">✈️</i>여행</button>
+      </nav>
+
+      <div class="hudTools">
+        <button type="button" class="roundBtn" id="soundBtn" aria-pressed="true" title="소리 켜기 / 끄기">🔊</button>
+        <button type="button" class="roundBtn" id="nightBtn" title="밤 화면 미리보기">🌙</button>
+      </div>
+    </div>
+
+    <div class="heroMain">
+      <div class="clockBox">
+        <div class="pxClock" id="pxClock" role="timer" aria-live="off" aria-label="현재 시각"></div>
+        <div class="dateChip" id="dateChip">불러오는 중</div>
+      </div>
+
+      <section class="card wxCard" id="wxCard" aria-label="내손동 날씨">
+        <div class="wxHead">
+          <div class="wxNow">
+            <span class="wxIcon" id="wxIcon" aria-hidden="true">⛅</span>
+            <div class="wxNowText">
+              <div class="wxTemp"><b id="wxTemp">–</b><small>°C</small></div>
+              <div class="wxDesc" id="wxDesc">날씨 불러오는 중…</div>
+            </div>
+          </div>
+          <div class="wxPlace"><span>📍 내손동</span><small id="wxAt"></small></div>
+        </div>
+        <div class="airRow">
+          <span class="airBadge good" id="pm10Badge">미세먼지 <b>–</b></span>
+          <span class="airBadge good" id="pm25Badge">초미세먼지 <b>–</b></span>
+        </div>
+        <div class="wxHours" id="wxHours"></div>
+        <div class="wxTip" id="wxTip">💡 외출 팁을 준비하고 있어요</div>
+      </section>
+    </div>
   </div>
 </header>
 
-<main class="board">
+<main class="stage" id="stage">
 
-  <!-- 1. 시계 & 날씨 -->
-  <section class="card clock" id="clockCard" aria-label="시계와 날씨">
-    <div class="clockTop">
-      <div class="timeLine">
-        <span class="time" id="clockHM">--:--</span>
-        <span class="timeSec" id="clockSec">--</span>
+  <!-- ============ 대시보드 ============ -->
+  <section class="pane" id="pane-home" data-pane="home">
+    <div class="dash">
+      <div class="col">
+
+        <section class="card calCard">
+          <header class="cardHead">
+            <h2><span aria-hidden="true">📅</span> 월간 캘린더</h2>
+            <div class="calNav">
+              <button type="button" class="sqBtn" data-act="prevMonth" aria-label="이전 달">‹</button>
+              <b id="calTitle">–</b>
+              <button type="button" class="sqBtn" data-act="nextMonth" aria-label="다음 달">›</button>
+            </div>
+          </header>
+          <div class="calDows" id="calDows"></div>
+          <div class="calGrid" id="calGrid"></div>
+          <div class="calLegend" id="calLegend"></div>
+          <div class="dayPanel">
+            <div class="dayHead">
+              <b id="dayTitle">오늘</b>
+              <button type="button" class="miniAdd" data-act="toggleEvForm">+ 일정 추가</button>
+            </div>
+            <ul class="dayList" id="dayList"></ul>
+            <form class="evForm" id="evForm" hidden autocomplete="off">
+              <div class="evRow">
+                <input type="time" name="time" aria-label="시간">
+                <input type="text" name="title" placeholder="일정 이름" maxlength="28" required aria-label="일정 이름">
+              </div>
+              <div class="evRow">
+                <select name="who" aria-label="누구 일정인지">
+                  <option value="가족">가족</option>
+                  <option value="윤서">윤서</option>
+                  <option value="윤슬">윤슬</option>
+                  <option value="엄마">엄마</option>
+                  <option value="아빠">아빠</option>
+                </select>
+                <input type="date" name="endDate" aria-label="여러 날이면 마지막 날">
+                <button type="submit" class="btnSm">저장</button>
+                <button type="button" class="btnSm ghost" data-act="closeEvForm">취소</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section class="card schedCard">
+          <header class="cardHead">
+            <h2><span aria-hidden="true">⏰</span> 오늘·내일 일정</h2>
+          </header>
+          <div class="schedBlock">
+            <div class="schedTag today">오늘</div>
+            <ul class="schedList" id="todayList"></ul>
+          </div>
+          <div class="schedBlock">
+            <div class="schedTag tmr">내일</div>
+            <ul class="schedList" id="tmrList"></ul>
+          </div>
+        </section>
+
+        <section class="card packCard">
+          <header class="cardHead">
+            <h2><span aria-hidden="true">🧳</span> 여행 준비물</h2>
+            <span class="countPill" id="packCount">0 / 0</span>
+          </header>
+          <div class="bar"><i id="packBar" style="width:0%"></i></div>
+          <ul class="checkList" id="packMini"></ul>
+          <button type="button" class="linkBtn" data-tab="travel">여행 탭에서 더 보기 →</button>
+        </section>
+
       </div>
-      <div class="dateLine" id="dateLine">불러오는 중</div>
-    </div>
-    <div class="miniDays" id="miniDays" hidden></div>
-    <div class="wxRow">
-      <div class="wxIcon" id="wxIcon" aria-hidden="true">⛅</div>
-      <div class="wxMain">
-        <div class="wxTemp"><span id="wxTemp">–</span><i>°</i></div>
-        <div class="wxDesc" id="wxDesc">날씨 불러오는 중…</div>
-      </div>
-      <div class="wxSide">
-        <div class="wxPlace">📍 내손동</div>
-        <div class="wxRange"><span>최고 <b id="wxMax">–°</b></span><span>최저 <b id="wxMin">–°</b></span></div>
-        <div class="wxAt" id="wxAt"></div>
+
+      <div class="col">
+
+        <section class="card todoCard">
+          <header class="cardHead">
+            <h2><span aria-hidden="true">✅</span> 가족 할 일</h2>
+            <span class="countPill" id="todoCount">0 / 0</span>
+          </header>
+          <div class="whoChips" id="todoChips"></div>
+          <ul class="todoList" id="todoList"></ul>
+          <form class="quickAdd" id="todoQuick" autocomplete="off">
+            <select name="who" aria-label="누구 할 일인지">
+              <option value="공통">공통</option>
+              <option value="엄마">엄마</option>
+              <option value="아빠">아빠</option>
+              <option value="윤서">윤서</option>
+              <option value="윤슬">윤슬</option>
+              <option value="장보기">장보기</option>
+            </select>
+            <input type="text" name="text" placeholder="할 일 적고 Enter" maxlength="30" aria-label="새 할 일">
+            <button type="submit" class="btnSm">+</button>
+          </form>
+        </section>
+
+        <section class="card levelCard">
+          <header class="cardHead">
+            <h2><span aria-hidden="true">⭐</span> 아이 레벨</h2>
+            <button type="button" class="linkBtn" data-tab="stickers">스티커판 →</button>
+          </header>
+          <div class="kidRows" id="levelKids"></div>
+        </section>
+
+        <section class="card ddayCard">
+          <header class="cardHead">
+            <h2><span aria-hidden="true">🎉</span> 다가오는 날</h2>
+          </header>
+          <ul class="ddayList" id="ddayList"></ul>
+        </section>
+
       </div>
     </div>
   </section>
 
-  <!-- 2. 우리 집 일정 -->
-  <section class="card sched" aria-label="우리 집 일정">
-    <header class="cardHead">
-      <h2>우리 집 일정</h2>
-      <button class="miniBtn" id="evAddBtn" type="button">+ 추가</button>
-    </header>
-    <div class="todayBox" id="todayBox"></div>
-    <div class="evScroll">
-      <div class="secLabel">다가오는 일정</div>
-      <ul class="evList" id="evList"></ul>
-    </div>
-    <form class="evForm" id="evForm" hidden autocomplete="off">
-      <div class="evFormHead">일정 추가</div>
-      <input name="title" id="evTitle" placeholder="일정 이름" maxlength="30" required>
-      <div class="evFormRow">
-        <label class="fld"><span>날짜</span><input type="date" name="date" id="evDate" required></label>
-        <label class="fld"><span>시간</span><input type="time" name="time"></label>
+  <!-- ============ 아이별 ============ -->
+  <section class="pane" id="pane-kids" data-pane="kids" hidden>
+    <div class="kidsGrid" id="kidsGrid"></div>
+
+    <section class="card schoolCard">
+      <header class="cardHead">
+        <h2><span aria-hidden="true">🚌</span> 등원 도우미</h2>
+        <span class="countPill soft">평일 08:00 ~ 08:50</span>
+      </header>
+      <p class="cardSub">등원 시간이 되면 화면을 덮고 미션을 하나씩 짚어 줘요. <b>출발까지</b> 버튼을 3초 꾹 누르면 10분 동안 어른 화면이 열려요.</p>
+      <ul class="missionList" id="schoolList"></ul>
+      <div class="schoolRow">
+        <button type="button" class="btnSm solid" data-act="schoolPreview">등원 도우미 미리보기</button>
+        <label class="checkLine"><input type="checkbox" id="schoolMute"> 칭찬 음성 끄기</label>
+        <label class="checkLine"><input type="checkbox" id="schoolKind"> 늦어도 괜찮아 모드</label>
       </div>
-      <div class="evFormRow">
-        <label class="fld"><span>여러 날이면 종료일</span><input type="date" name="endDate"></label>
-        <label class="fld"><span>장소</span><input name="place" placeholder="선택" maxlength="14"></label>
-      </div>
-      <div class="evFormBtns">
-        <button type="button" class="btn ghost" id="evCancel">취소</button>
-        <button type="submit" class="btn">저장</button>
-      </div>
-    </form>
+      <div class="schoolBar"><i id="schoolBar"></i></div>
+      <p class="hint" id="schoolHint">지금은 등원 시간이 아니에요.</p>
+    </section>
+
+    <section class="card birthdayCard">
+      <header class="cardHead">
+        <h2><span aria-hidden="true">🎂</span> 생일 설정</h2>
+      </header>
+      <p class="cardSub">생일을 넣으면 레벨 카드에 D-day가 떠요. 윤슬이는 2025년 8월 29일로 넣어 두었어요.</p>
+      <div class="bdayRows" id="bdayRows"></div>
+    </section>
   </section>
 
-  <!-- 3. 윤서 미션 & 칠뜩이 -->
-  <section class="card mission" aria-label="윤서 오늘의 미션과 칭찬 스티커">
-    <header class="cardHead">
-      <h2>윤서의 오늘 미션</h2>
-      <div class="stickerBadge" title="칭찬 스티커"><span class="sbStar">⭐</span><b id="stickerNum">0</b></div>
-    </header>
+  <!-- ============ 스티커 ============ -->
+  <section class="pane" id="pane-stickers" data-pane="stickers" hidden>
+    <div class="stickerGrid" id="stickerGrid"></div>
+    <section class="card cleanTodayCard">
+      <header class="cardHead"><h2><span aria-hidden="true">🧹</span> 오늘의 정리 스티커</h2></header>
+      <p class="cardSub" id="cleanTodayText">아직 오늘 정리 스티커를 주지 않았어요.</p>
+      <p class="hint">정리 탭에서 타이머를 돌리고 <b>정리 끝!</b>을 누르면 하루 한 장을 받아요. (매일 새벽 4시에 새로 시작)</p>
+    </section>
+  </section>
 
-    <div class="dogZone">
-      <div class="dogWrap" id="dogWrap" role="button" tabindex="0" aria-label="칠뜩이 쓰다듬기">
-        <div class="dogBubble" id="dogBubble">같이 힘내자!</div>
-        <svg class="dogSvg" viewBox="0 0 200 200" aria-hidden="true">
-          <ellipse class="dogShadow" cx="100" cy="188" rx="54" ry="8"/>
-          <g class="dogTail">
-            <path d="M137 164 C154 167 164 154 160 141 C157 131 148 133 149 142 C151 152 145 158 136 158 Z" fill="#DFAE7E" stroke="#C99468" stroke-width="2.5"/>
-            <animateTransform attributeName="transform" type="rotate" values="6 137 162;-12 137 162;6 137 162" dur="1.4s" repeatCount="indefinite"/>
-          </g>
-          <ellipse class="dogBody" cx="100" cy="158" rx="45" ry="33" fill="#FFF4E3" stroke="#EDD3B4" stroke-width="2.5"/>
-          <ellipse cx="100" cy="164" rx="23" ry="19" fill="#FFFBF3"/>
-          <ellipse cx="79" cy="183" rx="15" ry="9" fill="#FFF8EC" stroke="#EDD3B4" stroke-width="2.5"/>
-          <ellipse cx="121" cy="183" rx="15" ry="9" fill="#FFF8EC" stroke="#EDD3B4" stroke-width="2.5"/>
-          <ellipse class="dogEarL" cx="46" cy="92" rx="16" ry="34" fill="#DFAE7E" stroke="#C99468" stroke-width="2.5" transform="rotate(14 46 92)"/>
-          <ellipse class="dogEarR" cx="154" cy="92" rx="16" ry="34" fill="#DFAE7E" stroke="#C99468" stroke-width="2.5" transform="rotate(-14 154 92)"/>
-          <ellipse cx="100" cy="90" rx="54" ry="48" fill="#FFF6E9" stroke="#EDD3B4" stroke-width="2.5"/>
-          <path d="M56 66 C70 48 96 44 108 54 C120 44 146 52 148 74 C132 66 116 70 108 78 C96 66 72 62 56 66 Z" fill="#F5DCC0" opacity=".55"/>
-          <ellipse cx="100" cy="112" rx="26" ry="17" fill="#FFEEDC"/>
-          <g class="eyesOpen">
-            <circle cx="79" cy="90" r="8" fill="#4A3B31"/>
-            <circle cx="121" cy="90" r="8" fill="#4A3B31"/>
-            <circle cx="82" cy="87" r="2.6" fill="#fff"/>
-            <circle cx="124" cy="87" r="2.6" fill="#fff"/>
-          </g>
-          <g class="eyesHappy">
-            <path d="M70 92 q9 -11 18 0" fill="none" stroke="#4A3B31" stroke-width="4.4" stroke-linecap="round"/>
-            <path d="M112 92 q9 -11 18 0" fill="none" stroke="#4A3B31" stroke-width="4.4" stroke-linecap="round"/>
-          </g>
-          <circle class="cheek" cx="66" cy="108" r="7.5" fill="#FFB3C6" opacity="0"/>
-          <circle class="cheek" cx="134" cy="108" r="7.5" fill="#FFB3C6" opacity="0"/>
-          <path d="M92 103 q8 -6 16 0 q3 8 -8 10 q-11 -2 -8 -10 z" fill="#4A3B31"/>
-          <path d="M100 113 v5 M100 118 q-8 8 -14 1 M100 118 q8 8 14 1" fill="none" stroke="#8A6A55" stroke-width="3" stroke-linecap="round"/>
-          <ellipse class="tongue" cx="100" cy="126" rx="6.5" ry="5.5" fill="#FF8FA8" opacity="0"/>
-        </svg>
-      </div>
-      <div class="dogMeta">
-        <span class="dogName">칠뜩이</span>
-        <span class="dogLv" id="dogLv">Lv.1</span>
-      </div>
-    </div>
+  <!-- ============ 할 일 ============ -->
+  <section class="pane" id="pane-todos" data-pane="todos" hidden>
+    <section class="card todosFull">
+      <header class="cardHead">
+        <h2><span aria-hidden="true">✅</span> 우리 집 할 일</h2>
+        <span class="countPill" id="todoCount2">0 / 0</span>
+      </header>
+      <form class="fullAdd" id="todoFull" autocomplete="off">
+        <select name="who" aria-label="누구 할 일인지">
+          <option value="공통">공통</option>
+          <option value="엄마">엄마</option>
+          <option value="아빠">아빠</option>
+          <option value="윤서">윤서</option>
+          <option value="윤슬">윤슬</option>
+          <option value="장보기">장보기</option>
+        </select>
+        <input type="text" name="text" placeholder="할 일을 적어 주세요" maxlength="34" required aria-label="새 할 일">
+        <button type="submit" class="btnSm solid">추가</button>
+      </form>
+      <div class="todoGroups" id="todoGroups"></div>
+      <p class="hint">체크는 매일 새벽 4시에 새로 시작해요. 지운 할 일은 되돌릴 수 없어요.</p>
+    </section>
+  </section>
 
-    <ul class="missionList" id="missionList"></ul>
+  <!-- ============ 정리 ============ -->
+  <section class="pane" id="pane-clean" data-pane="clean" hidden>
+    <div class="cleanGrid">
+      <section class="card timerCard">
+        <header class="cardHead"><h2><span aria-hidden="true">🧹</span> 정리 시간 타이머</h2></header>
+        <div class="timerFace" id="timerFace">05:00</div>
+        <div class="bar tall"><i id="timerBar" style="width:0%"></i></div>
+        <div class="timerBtns">
+          <button type="button" class="timeBtn" data-act="timerStart" data-min="5">5분</button>
+          <button type="button" class="timeBtn" data-act="timerStart" data-min="10">10분</button>
+          <button type="button" class="timeBtn" data-act="timerStart" data-min="15">15분</button>
+          <button type="button" class="timeBtn ghost" data-act="timerStop">멈춤</button>
+        </div>
+        <div class="cleanWho" id="cleanWho">
+          <span>스티커 줄 사람</span>
+          <label><input type="radio" name="cleanWho" value="yoonseo" checked> 윤서</label>
+          <label><input type="radio" name="cleanWho" value="yunseul"> 윤슬</label>
+        </div>
+        <button type="button" class="bigBtn" data-act="cleanDone">정리 끝! ⭐</button>
+        <p class="hint" id="cleanHint">타이머를 골라 시작해 보세요. 새로고침해도 남은 시간은 그대로예요.</p>
+      </section>
 
-    <div class="missionFoot">
-      <span class="missionProg" id="missionProg">0 / 5</span>
-      <button class="miniBtn" id="missionEditBtn" type="button">미션 편집</button>
+      <section class="card tipCard">
+        <header class="cardHead"><h2><span aria-hidden="true">💡</span> 정리 팁</h2><span class="countPill soft">12초마다 새로</span></header>
+        <div class="tipBubble" id="cleanTip">정리는 시작이 반이에요. 바닥에 있는 것부터 주워 볼까요?</div>
+        <div class="tipDots" id="tipDots"></div>
+      </section>
     </div>
   </section>
 
-  <!-- 4. 거실 미술관 -->
-  <section class="card gallery" aria-label="거실 미술관">
-    <header class="cardHead">
-      <h2>거실 미술관</h2>
-      <label class="miniBtn" id="artAddBtn" for="artFile" role="button" tabindex="0">+ 그림 올리기</label>
-    </header>
-    <div class="frameWrap">
-      <div class="frame">
-        <div class="frameArt" id="artStage"></div>
-      </div>
-      <button class="artNav prev" id="artPrev" type="button" aria-label="이전 그림">‹</button>
-      <button class="artNav next" id="artNext" type="button" aria-label="다음 그림">›</button>
-      <div class="artCount" id="artCount">1 / 1</div>
-    </div>
-    <div class="artCaption">
-      <input class="artTitle" id="artTitle" maxlength="24" placeholder="그림 제목 (눌러서 적기)" aria-label="그림 제목">
-      <button class="artDel" id="artDel" type="button" aria-label="이 그림 지우기">🗑</button>
-    </div>
-    <input type="file" id="artFile" accept="image/*" class="fileInput" aria-label="그림 사진 고르기">
-  </section>
+  <!-- ============ 여행 ============ -->
+  <section class="pane" id="pane-travel" data-pane="travel" hidden>
+    <div class="tripGrid" id="tripCards"></div>
 
-  <!-- 5. 오늘의 메뉴 -->
-  <section class="card menuCard" aria-label="오늘의 메뉴">
-    <header class="cardHead">
-      <h2>오늘의 메뉴</h2>
-      <span class="menuDate" id="menuDate"></span>
-    </header>
-    <div class="meals">
-      <label class="meal">
-        <span class="mealK">🌅 아침</span>
-        <input class="mealI" data-meal="breakfast" placeholder="메뉴를 적어 주세요" maxlength="40">
-      </label>
-      <label class="meal">
-        <span class="mealK">☀️ 점심</span>
-        <input class="mealI" data-meal="lunch" placeholder="메뉴를 적어 주세요" maxlength="40">
-      </label>
-      <label class="meal">
-        <span class="mealK">🌙 저녁</span>
-        <input class="mealI" data-meal="dinner" placeholder="메뉴를 적어 주세요" maxlength="40">
-      </label>
-    </div>
-    <div class="menuHint">칸을 누르면 바로 고칠 수 있어요</div>
+    <section class="card packFull">
+      <header class="cardHead">
+        <h2><span aria-hidden="true">🧳</span> 여행 준비물 체크</h2>
+        <span class="countPill" id="packCount2">0 / 0</span>
+      </header>
+      <div class="bar"><i id="packBar2" style="width:0%"></i></div>
+      <div class="packGroups" id="packGroups"></div>
+      <form class="fullAdd" id="packAdd" autocomplete="off">
+        <select name="cat" aria-label="준비물 종류">
+          <option value="필수">필수</option>
+          <option value="아이">아이</option>
+          <option value="바다">바다·수영</option>
+          <option value="기타">기타</option>
+        </select>
+        <input type="text" name="label" placeholder="준비물 추가 (예: 상비약)" maxlength="20" required aria-label="새 준비물">
+        <button type="submit" class="btnSm solid">추가</button>
+      </form>
+    </section>
   </section>
 
 </main>
 
-<!-- 미션 편집 -->
-<div class="modal" id="missionModal" hidden>
-  <div class="modalCard">
-    <h3>미션 편집</h3>
-    <p class="modalSub">우리 윤서에게 맞게 바꿔 주세요</p>
-    <div class="editList" id="missionEditList"></div>
-    <button class="miniBtn wide" id="missionAddRow" type="button">+ 미션 추가</button>
-    <div class="modalBtns">
-      <button class="btn ghost" id="missionCancel" type="button">취소</button>
-      <button class="btn" id="missionSave" type="button">저장</button>
+<footer class="bottomBar" id="bottomBar">
+  <div class="noteBox">
+    <span class="noteIcon" aria-hidden="true">📣</span>
+    <input id="noteInput" maxlength="70" placeholder="오늘의 한 줄 소식 — 눌러서 가족에게 남겨 보세요" aria-label="오늘의 한 줄 소식">
+    <span class="noteSaved" id="noteSaved" hidden>저장했어요</span>
+  </div>
+  <button type="button" class="musicBtn" id="musicBtn" aria-pressed="false">🎵 <span>배경음악</span></button>
+</footer>
+
+<!-- 등원 도우미 잠금 화면 -->
+<div class="schoolLock" id="schoolLock" hidden>
+  <div class="schoolLockCard">
+    <div class="slTop">
+      <span class="slBadge">등원 준비</span>
+      <span class="slClock" id="slClock">--:--</span>
     </div>
+    <h2 class="slTitle" id="slTitle">같이 하자!</h2>
+    <div class="slProgress">
+      <div class="slBar"><i id="slBar"></i></div>
+      <span class="slChick" id="slChick" aria-hidden="true">🐣</span>
+      <span class="slSchool" aria-hidden="true">🏫</span>
+    </div>
+    <ul class="slMissions" id="slMissions"></ul>
+    <div class="slActions">
+      <button type="button" class="btnSm solid" data-act="schoolPraise">칭찬 들려주기 🔊</button>
+      <label class="checkLine"><input type="checkbox" id="slKind"> 늦어도 괜찮아</label>
+      <button type="button" class="departBtn" id="departBtn">
+        <span class="holdFill"></span>
+        <b>출발까지 <span id="slLeft">50:00</span></b>
+        <small>3초 꾹 = 어른 10분</small>
+      </button>
+    </div>
+    <p class="slHint">버튼을 3초 동안 꾹 누르면 10분 동안 어른 화면이 열려요.</p>
+    <button type="button" class="slClose" id="slClose" hidden>미리보기 닫기</button>
   </div>
 </div>
 
-<!-- 레벨업 축하 -->
-<div class="overlay" id="levelUp" hidden>
-  <div class="luCard">
-    <div class="luDog" id="luDog"></div>
-    <div class="luTitle">레벨 업!</div>
-    <div class="luSub">칠뜩이가 <b>Lv.<span id="luLv">2</span></b>가 되었어요 🎉</div>
-    <button class="btn" id="luClose" type="button">좋아!</button>
+<!-- 밤 화면 -->
+<div class="night" id="night" hidden>
+  <div class="nightInner">
+    <div class="nightClock" id="nightClock">--:--</div>
+    <p class="nightHint" id="nightHint">화면을 누르면 잠깐 시계만 보여요</p>
+    <button type="button" class="adultBtn" id="adultBtn">
+      <span class="holdFill"></span>
+      <span>10분 어른 보기</span>
+      <small>꾹 누르기</small>
+    </button>
   </div>
 </div>
 
 <div class="toast" id="toast" hidden></div>
 
-<script src="app.js?v=6"></script>
+<div class="levelOverlay" id="levelOverlay" hidden>
+  <div class="levelCard2">
+    <div class="lvStars" aria-hidden="true">⭐✨⭐</div>
+    <div class="lvTitle">레벨 업!</div>
+    <div class="lvSub" id="lvSub">윤서가 Lv.3이 되었어요</div>
+    <button type="button" class="btnSm solid" data-act="closeLevel">좋아!</button>
+  </div>
+</div>
+
+<noscript><p class="nojs">이 화면을 보려면 자바스크립트를 켜 주세요.</p></noscript>
+
+<script src="app.js?v=7"></script>
 </body>
 </html>
