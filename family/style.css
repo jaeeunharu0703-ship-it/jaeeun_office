@@ -148,7 +148,7 @@ label.miniBtn{display:inline-flex; align-items:center; justify-content:center; c
 .clockTop{position:relative; z-index:2;}
 .timeLine{display:flex; align-items:flex-start; gap:clamp(3px,.7vmin,8px);}
 .time{
-  font-size:clamp(40px,11vmin,112px);
+  font-size:clamp(42px,12.6vmin,128px);
   font-weight:900; letter-spacing:-5px; line-height:.9;
   font-variant-numeric:tabular-nums;
 }
@@ -158,9 +158,25 @@ label.miniBtn{display:inline-flex; align-items:center; justify-content:center; c
 }
 .dateLine{
   margin-top:clamp(3px,.7vmin,8px);
-  font-size:clamp(13px,2.1vmin,22px); font-weight:900; letter-spacing:-.4px;
+  font-size:clamp(13.5px,2.3vmin,24px); font-weight:900; letter-spacing:-.4px;
 }
 .dateLine small{font-weight:800; color:var(--ink2); margin-left:5px; font-size:.8em;}
+
+.miniDays{
+  position:relative; z-index:2;
+  display:flex; gap:clamp(4px,.75vmin,8px);
+  margin-top:clamp(6px,1.2vmin,12px);
+}
+.miniDay{
+  flex:1 1 0; min-width:0;
+  background:var(--card2); border:1.5px solid var(--line); border-radius:14px;
+  padding:clamp(4px,.75vmin,8px) clamp(3px,.6vmin,7px);
+  display:flex; flex-direction:column; align-items:center; gap:1px;
+}
+.miniDay .dK{font-size:clamp(8px,1.15vmin,11px); font-weight:900; color:var(--ink2);}
+.miniDay .dI{font-size:clamp(14px,2.2vmin,22px); line-height:1.1;}
+.miniDay .dT{font-size:clamp(8.5px,1.2vmin,12px); font-weight:900; color:var(--ink2); white-space:nowrap;}
+.miniDay .dT b{color:var(--ink);}
 
 .wxRow{
   position:relative; z-index:2;
@@ -168,9 +184,9 @@ label.miniBtn{display:inline-flex; align-items:center; justify-content:center; c
   border-top:1.5px dashed var(--line);
   display:flex; align-items:center; gap:clamp(6px,1.4vmin,14px);
 }
-.wxIcon{font-size:clamp(28px,6.4vmin,60px); line-height:1; filter:drop-shadow(0 3px 5px rgba(180,120,80,.18));}
+.wxIcon{font-size:clamp(29px,6.9vmin,64px); line-height:1; filter:drop-shadow(0 3px 5px rgba(180,120,80,.18));}
 .wxMain{display:flex; flex-direction:column; min-width:0;}
-.wxTemp{font-size:clamp(24px,5.2vmin,52px); font-weight:900; letter-spacing:-2px; line-height:1;}
+.wxTemp{font-size:clamp(25px,5.5vmin,55px); font-weight:900; letter-spacing:-2px; line-height:1;}
 .wxTemp i{font-style:normal; font-size:.55em; vertical-align:top; color:var(--ink2);}
 .wxDesc{font-size:clamp(10px,1.55vmin,15px); font-weight:900; color:var(--ink2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
 .wxSide{margin-left:auto; text-align:right; display:flex; flex-direction:column; gap:1px;}
@@ -204,6 +220,8 @@ label.miniBtn{display:inline-flex; align-items:center; justify-content:center; c
 
 .evScroll{
   position:relative; z-index:2;
+  -webkit-mask-image:linear-gradient(to bottom, #000 calc(100% - 14px), rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(to bottom, #000 calc(100% - 14px), rgba(0,0,0,0) 100%);
   flex:1 1 auto; min-height:0; overflow-y:auto; overflow-x:hidden;
   -webkit-overflow-scrolling:touch; overscroll-behavior:contain;
   margin:0 calc(-1 * clamp(2px,.4vmin,5px));
@@ -355,6 +373,7 @@ html[data-theme="night"] .dogLv{background:#1F3329; border-color:#2E5041; color:
 }
 .missionList::-webkit-scrollbar{display:none;}
 .mi{
+  flex:1 1 0;
   display:flex; align-items:center; gap:clamp(6px,1vmin,10px);
   background:var(--card2); border:1.5px solid var(--line);
   border-radius:16px; padding:clamp(6px,1.05vmin,11px) clamp(8px,1.2vmin,13px);

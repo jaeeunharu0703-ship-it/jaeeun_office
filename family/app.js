@@ -272,6 +272,32 @@
       el('wxAt').textContent = '';
     }
     el('clockCard').className = 'card clock ' + wxClass(d.code);
+
+    var host = el('miniDays');
+    host.innerHTML = '';
+    if (d.days && d.days.length) {
+      var names = ['내일', '모레', '글피'];
+      d.days.forEach(function (day, i) {
+        var box = document.createElement('div');
+        box.className = 'miniDay';
+        var k = document.createElement('span');
+        k.className = 'dK';
+        k.textContent = names[i] || '';
+        var ic = document.createElement('span');
+        ic.className = 'dI';
+        ic.textContent = weatherInfo(day.code)[0];
+        var t = document.createElement('span');
+        t.className = 'dT';
+        t.innerHTML = '<b>' + day.max + '°</b> ' + day.min + '°';
+        box.appendChild(k);
+        box.appendChild(ic);
+        box.appendChild(t);
+        host.appendChild(box);
+      });
+      host.hidden = false;
+    } else {
+      host.hidden = true;
+    }
   }
   var wxLast = 0;
   function fetchWeather() {
@@ -295,12 +321,18 @@
       .then(function (j) {
         var c = j.current || {}, d = j.daily || {};
         if (typeof c.temperature_2m !== 'number') throw new Error('no data');
-        var maxArr = d.temperature_2m_max || [], minArr = d.temperature_2m_min || [];
+        var maxArr = d.temperature_2m_max || [], minArr = d.temperature_2m_min || [], codeArr = d.weather_code || [];
+        var days = [];
+        for (var i = 1; i <= 3; i++) {
+          if (typeof maxArr[i] !== 'number' || typeof minArr[i] !== 'number') break;
+          days.push({ code: codeArr[i] | 0, max: Math.round(maxArr[i]), min: Math.round(minArr[i]) });
+        }
         var data = {
           t: Math.round(c.temperature_2m),
           code: c.weather_code | 0,
           max: typeof maxArr[0] === 'number' ? Math.round(maxArr[0]) : '–',
           min: typeof minArr[0] === 'number' ? Math.round(minArr[0]) : '–',
+          days: days,
           at: Date.now()
         };
         wxLast = Date.now();
