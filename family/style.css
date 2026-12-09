@@ -214,9 +214,10 @@ label.miniBtn{display:inline-flex; align-items:center; justify-content:center; c
 }
 .todayHead .thDate{margin-left:auto; color:var(--ink2); letter-spacing:0;}
 .todayEmpty{font-size:clamp(10px,1.5vmin,14px); font-weight:800; color:var(--ink2); margin-top:2px;}
-.tToday{display:flex; align-items:baseline; gap:7px; margin-top:3px; min-width:0;}
-.tToday .tT{font-size:clamp(15px,2.5vmin,26px); font-weight:900; letter-spacing:-.6px; line-height:1.15; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
-.tToday .tM{font-size:clamp(9px,1.35vmin,13px); font-weight:900; color:var(--ink2); white-space:nowrap;}
+.tToday{display:flex; align-items:center; gap:7px; margin-top:3px; min-width:0;}
+.tToday .tT{flex:1 1 auto; min-width:0; font-size:clamp(15px,2.5vmin,26px); font-weight:900; letter-spacing:-.6px; line-height:1.15; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.tToday .tM{flex:0 0 auto; font-size:clamp(9px,1.35vmin,13px); font-weight:900; color:var(--ink2); white-space:nowrap;}
+.tToday .evDel{margin-left:2px;}
 
 .evScroll{
   position:relative; z-index:2;
@@ -373,7 +374,7 @@ html[data-theme="night"] .dogLv{background:#1F3329; border-color:#2E5041; color:
 }
 .missionList::-webkit-scrollbar{display:none;}
 .mi{
-  flex:1 1 0;
+  flex:1 1 0; max-height:clamp(44px,6.2vmin,68px);
   display:flex; align-items:center; gap:clamp(6px,1vmin,10px);
   background:var(--card2); border:1.5px solid var(--line);
   border-radius:16px; padding:clamp(6px,1.05vmin,11px) clamp(8px,1.2vmin,13px);
@@ -392,6 +393,7 @@ html[data-theme="night"] .dogLv{background:#1F3329; border-color:#2E5041; color:
 }
 .mi.on{background:#FFF6E2; border-color:#FFD98A;}
 html[data-theme="night"] .mi.on{background:#33291B; border-color:#6B5626;}
+html[data-theme="night"] .mi.on .miT{color:#C7B29B;}
 .mi.on .miT{text-decoration:line-through; text-decoration-thickness:2px; color:var(--ink2);}
 .mi.on .miC{background:var(--pink); border-color:var(--pink);}
 .mi.stamp .miC{animation:stampIn .35s cubic-bezier(.2,1.6,.4,1);}
@@ -441,7 +443,7 @@ html[data-theme="night"] .frame{
   display:flex; align-items:center; justify-content:center;
 }
 .frameArt{background:#1B1511;}
-.frameArt img{width:100%; height:100%; object-fit:cover; display:block;}
+.frameArt img{width:100%; height:100%; object-fit:contain; display:block;}
 .frameArt svg{width:100%; height:100%; display:block;}
 .artNav{
   position:absolute; top:50%; transform:translateY(-50%);

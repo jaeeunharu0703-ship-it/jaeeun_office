@@ -412,6 +412,16 @@
           m.textContent = bits.join(' · ');
           row.appendChild(m);
         }
+        var tdel = document.createElement('button');
+        tdel.type = 'button';
+        tdel.className = 'evDel';
+        tdel.textContent = '✕';
+        tdel.setAttribute('aria-label', e.title + ' 일정 삭제');
+        tdel.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          removeEvent(e.id);
+        });
+        row.appendChild(tdel);
         box.appendChild(row);
       });
     }
