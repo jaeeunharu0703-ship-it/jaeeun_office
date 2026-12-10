@@ -14,7 +14,7 @@
 <meta name="format-detection" content="telephone=no">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="icon" type="image/png" href="../favicon-32.png">
-<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
 
@@ -161,6 +161,21 @@
       </div>
 
       <div class="col">
+
+        <section class="card routineCard" id="ysRoutineCard">
+          <header class="cardHead">
+            <h2><span aria-hidden="true">👧</span> 윤서 오늘의 루틴</h2>
+            <span class="countPill" id="ysCount">0 / 0</span>
+          </header>
+          <div class="routineChips" id="ysChips"></div>
+          <div class="bar"><i id="ysBar" style="width:0%"></i></div>
+          <ul class="routineList" id="ysList"></ul>
+          <button type="button" class="routineRewardBtn" id="ysRewardBtn" data-act="ysReward" hidden>⭐ 다 했다! 윤서 스티커 1장 받기</button>
+          <form class="quickAdd" id="ysAddForm" autocomplete="off">
+            <input type="text" name="text" placeholder="오늘 준비물·알림 추가 (예: 앞치마)" maxlength="30" aria-label="윤서 준비물 추가">
+            <button type="submit" class="btnSm">+</button>
+          </form>
+        </section>
 
         <section class="card todoCard">
           <header class="cardHead">
@@ -384,6 +399,6 @@
 
 <noscript><p class="nojs">이 화면을 보려면 자바스크립트를 켜 주세요.</p></noscript>
 
-<script src="app.js?v=17"></script>
+<script src="app.js?v=18"></script>
 </body>
 </html>

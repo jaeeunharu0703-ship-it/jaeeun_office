@@ -1184,3 +1184,107 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
 }
+
+/* ---------------------------------------------------------------- yoonseo routine */
+.routineCard {
+  background: linear-gradient(180deg, #FFFDF5 0%, #FFFFFF 45%);
+}
+.routineChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.rChip {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #F1F5FB;
+  color: var(--muted);
+  border: 2px solid var(--line);
+}
+.rChip.on {
+  background: var(--yellow-soft);
+  color: var(--ink);
+  border-color: var(--yellow);
+}
+.routineList {
+  list-style: none;
+  margin: 10px 0 10px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.routineItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: #FFFFFF;
+  transition: background .15s, border-color .15s;
+}
+.routineItem label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  min-width: 0;
+}
+.routineItem input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--green);
+  flex-shrink: 0;
+}
+.routineItem .rEmoji {
+  font-size: 17px;
+  flex-shrink: 0;
+}
+.routineItem .rText {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  flex: 1;
+  min-width: 0;
+}
+.routineItem.done {
+  background: #F2FBF5;
+  border-color: #BBE7C9;
+}
+.routineItem.done .rText {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+.rBadge {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+.rBadge.gitan { background: #EDE7FF; color: #5C3FD6; }
+.rBadge.daily { background: #E3F2FF; color: #1971C2; }
+.rBadge.home { background: #FFF0DB; color: #C25E00; }
+.rBadge.supply { background: #FFE3EE; color: #C2255C; }
+.routineRewardBtn {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  border: var(--bd);
+  border-radius: 14px;
+  background: var(--yellow);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 14px;
+  box-shadow: var(--shadow-sm);
+}
+.routineRewardBtn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+

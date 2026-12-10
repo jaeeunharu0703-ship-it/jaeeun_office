@@ -48,7 +48,8 @@
     cleanDay: 'jf_clean_day',
     school: 'jf_school',
     adult: 'jf_adult',
-    weather: 'jf_weather'
+    weather: 'jf_weather',
+    ysRoutine: 'jf_ys_routine'
   };
   function load(k, fb) {
     try { var r = localStorage.getItem(k); return r == null ? fb : JSON.parse(r); }
@@ -163,6 +164,12 @@
 
     var adult = load(K.adult, null);
     if (!adult || typeof adult !== 'object') { adult = { until: 0 }; save(K.adult, adult); }
+
+    var yr = load(K.ysRoutine, null);
+    if (!yr || typeof yr !== 'object' || !Array.isArray(yr.done)) {
+      yr = { day: dayKey(), done: [], rewarded: false, supplies: [] };
+      save(K.ysRoutine, yr);
+    }
   }
 
   var S = {
@@ -177,6 +184,7 @@
     cleanDay: { day: '', who: '' },
     school: { day: '', done: [] },
     adult: { until: 0 },
+    ysRoutine: { day: '', done: [], rewarded: false, supplies: [] },
     day: '',
     tab: 'home',
     picked: '',
@@ -202,6 +210,8 @@
     S.cleanDay = load(K.cleanDay, { day: '', who: '' });
     S.school = load(K.school, { day: dayKey(), done: [] });
     S.adult = load(K.adult, { until: 0 });
+    S.ysRoutine = load(K.ysRoutine, { day: dayKey(), done: [], rewarded: false, supplies: [] });
+    if (!Array.isArray(S.ysRoutine.supplies)) S.ysRoutine.supplies = [];
     S.day = dayKey();
     var now = new Date();
     S.picked = ymd(now);
@@ -602,6 +612,70 @@
   /* ---------------------------------------------------------------- levels */
   function levelOf(total) { return Math.floor(Math.max(0, total) / LEVEL_STEP) + 1; }
   function xpPct(total) { return (Math.max(0, total) % LEVEL_STEP) / LEVEL_STEP * 100; }
+  /* ---------------------------------------------------------------- yoonseo routine */
+  function ysItemsForToday() {
+    var d = parseYmd(dayKey());
+    var dow = d.getDay();
+    var list = [];
+    if (dow === 1 || dow === 2) {
+      list.push({ id: 'gitan', emoji: '📚', label: '기탄 방문 학습', tag: '월·화', tagCls: 'gitan' });
+    }
+    list.push({ id: 'hangul', emoji: '✏️', label: '한글 공부하기', tag: '매일', tagCls: 'daily' });
+    list.push({ id: 'math', emoji: '🔢', label: '수학 공부하기', tag: '매일', tagCls: 'daily' });
+    list.push({ id: 'sink', emoji: '🥢', label: '수저통·물통 싱크대에 내놓기', tag: '하원 후', tagCls: 'home' });
+    (S.ysRoutine.supplies || []).forEach(function (sp) {
+      list.push({ id: sp.id, emoji: '🎒', label: sp.text, tag: '준비물', tagCls: 'supply', isSupply: true });
+    });
+    return list;
+  }
+  function ysIsDone(item) {
+    if (item.isSupply) {
+      var sp = (S.ysRoutine.supplies || []).filter(function (x) { return x.id === item.id; })[0];
+      return !!(sp && sp.done);
+    }
+    return (S.ysRoutine.done || []).indexOf(item.id) !== -1;
+  }
+  function renderYoonseoRoutine() {
+    var listEl = $('ysList');
+    if (!listEl) return;
+    var d = parseYmd(dayKey());
+    var dow = d.getDay();
+    var isGitanDay = (dow === 1 || dow === 2);
+    $('ysChips').innerHTML =
+      '<span class="rChip' + (isGitanDay ? ' on' : '') + '">📚 월·화 기탄' + (isGitanDay ? ' (오늘!)' : '') + '</span>' +
+      '<span class="rChip on">✏️🔢 매일 한글·수학</span>' +
+      '<span class="rChip">🥢 하원 후 수저통·물통</span>';
+
+    var items = ysItemsForToday();
+    var doneCnt = 0;
+    listEl.innerHTML = items.map(function (it) {
+      var ok = ysIsDone(it);
+      if (ok) doneCnt++;
+      return '<li class="routineItem' + (ok ? ' done' : '') + '">' +
+        '<label>' +
+        '<input type="checkbox" data-ysr="' + esc(it.id) + '"' + (ok ? ' checked' : '') + '>' +
+        '<span class="rEmoji" aria-hidden="true">' + it.emoji + '</span>' +
+        '<span class="rText">' + esc(it.label) + '</span>' +
+        '<span class="rBadge ' + it.tagCls + '">' + esc(it.tag) + '</span>' +
+        '</label>' +
+        (it.isSupply ? '<button type="button" class="delBtn" data-act="delYsSupply" data-id="' + esc(it.id) + '" aria-label="지우기">×</button>' : '') +
+        '</li>';
+    }).join('');
+
+    var total = items.length;
+    $('ysCount').textContent = doneCnt + ' / ' + total;
+    $('ysBar').style.width = (total ? (doneCnt / total * 100) : 0) + '%';
+
+    var btn = $('ysRewardBtn');
+    if (btn) {
+      if (total > 0 && doneCnt === total && !S.ysRoutine.rewarded) {
+        btn.hidden = false;
+      } else {
+        btn.hidden = true;
+      }
+    }
+  }
+
   function kidData(key) {
     for (var i = 0; i < KIDS.length; i++) if (KIDS[i].key === key) return KIDS[i];
     return KIDS[0];
@@ -1101,6 +1175,7 @@
 
   /* ---------------------------------------------------------------- render all */
   function renderAll() {
+    renderYoonseoRoutine();
     renderCalendar();
     renderSchedule();
     renderTodos();
@@ -1151,7 +1226,22 @@
     cleanDone: awardClean,
     schoolPreview: function () { openSchool(true); sfx('tap'); },
     schoolPraise: praise,
-    closeLevel: function () { $('levelOverlay').hidden = true; }
+    closeLevel: function () { $('levelOverlay').hidden = true; },
+    delYsSupply: function (el) {
+      var id = el.getAttribute('data-id');
+      S.ysRoutine.supplies = (S.ysRoutine.supplies || []).filter(function (x) { return x.id !== id; });
+      save(K.ysRoutine, S.ysRoutine);
+      renderYoonseoRoutine();
+      toast('준비물을 지웠어요');
+    },
+    ysReward: function () {
+      if (S.ysRoutine.rewarded) return;
+      S.ysRoutine.rewarded = true;
+      save(K.ysRoutine, S.ysRoutine);
+      renderYoonseoRoutine();
+      giveSticker('yoonseo', 1);
+      speak('우와 윤서, 오늘 할 일 다 했구나! 스티커 한 장 줄게!');
+    }
   };
 
   document.addEventListener('pointerdown', function (e) {
@@ -1180,6 +1270,22 @@
   document.addEventListener('change', function (e) {
     var t = e.target;
     if (!t) return;
+    if (t.hasAttribute('data-ysr')) {
+      var rid = t.getAttribute('data-ysr');
+      var checked = !!t.checked;
+      var sp = (S.ysRoutine.supplies || []).filter(function (x) { return x.id === rid; })[0];
+      if (sp) {
+        sp.done = checked;
+      } else {
+        var idx = S.ysRoutine.done.indexOf(rid);
+        if (checked && idx === -1) S.ysRoutine.done.push(rid);
+        if (!checked && idx !== -1) S.ysRoutine.done.splice(idx, 1);
+      }
+      save(K.ysRoutine, S.ysRoutine);
+      renderYoonseoRoutine();
+      if (checked) sfx('star');
+      return;
+    }
     if (t.hasAttribute('data-todo')) {
       var todo = S.todos.filter(function (x) { return x.id === t.getAttribute('data-todo'); })[0];
       if (todo) {
@@ -1236,6 +1342,19 @@
       this.hidden = true;
       renderCalendar(); renderSchedule(); renderDday();
       toast('일정을 넣었어요');
+      sfx('tap');
+    });
+    $('ysAddForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = this.elements;
+      var text = (f.text.value || '').trim();
+      if (!text) return;
+      S.ysRoutine.supplies = S.ysRoutine.supplies || [];
+      S.ysRoutine.supplies.push({ id: uid('ys'), text: text, done: false });
+      save(K.ysRoutine, S.ysRoutine);
+      f.text.value = '';
+      renderYoonseoRoutine();
+      toast('윤서 준비물을 넣었어요');
       sfx('tap');
     });
     $('todoQuick').addEventListener('submit', function (e) {
@@ -1345,6 +1464,14 @@
     });
     if (changed) save(K.todos, S.todos);
     if (S.school.day !== k) { S.school = { day: k, done: [] }; save(K.school, S.school); }
+    if (S.ysRoutine.day !== k) {
+      S.ysRoutine.day = k;
+      S.ysRoutine.done = [];
+      S.ysRoutine.rewarded = false;
+      S.ysRoutine.supplies = (S.ysRoutine.supplies || []).filter(function (sp) { return !sp.done; });
+      save(K.ysRoutine, S.ysRoutine);
+      changed = true;
+    }
     return changed;
   }
 
@@ -1354,7 +1481,7 @@
     drawClock();
 
     if (dailyReset(false)) {
-      renderTodos(); renderSchool();
+      renderYoonseoRoutine(); renderTodos(); renderSchool();
       if (! $('schoolLock').hidden) renderSchoolLock();
     }
 
