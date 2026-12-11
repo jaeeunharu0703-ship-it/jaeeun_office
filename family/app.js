@@ -623,6 +623,16 @@
     list.push({ id: 'hangul', emoji: '✏️', label: '한글 공부하기', tag: '매일', tagCls: 'daily' });
     list.push({ id: 'math', emoji: '🔢', label: '수학 공부하기', tag: '매일', tagCls: 'daily' });
     list.push({ id: 'sink', emoji: '🥢', label: '수저통·물통 싱크대에 내놓기', tag: '하원 후', tagCls: 'home' });
+    if (dow !== 0) {
+      list.push({
+        id: 'ebs',
+        emoji: '📺',
+        label: '덩이랑 쾡이랑 한국사 보기',
+        sub: dow === 6 ? 'EBS 2TV 12:15 · 1TV 17:50 (토 종합)' : 'EBS 1TV 18:40 · 2TV 20:30',
+        tag: '월~토',
+        tagCls: 'tv'
+      });
+    }
     (S.ysRoutine.supplies || []).forEach(function (sp) {
       list.push({ id: sp.id, emoji: '🎒', label: sp.text, tag: '준비물', tagCls: 'supply', isSupply: true });
     });
@@ -644,7 +654,8 @@
     $('ysChips').innerHTML =
       '<span class="rChip' + (isGitanDay ? ' on' : '') + '">📚 월·화 기탄' + (isGitanDay ? ' (오늘!)' : '') + '</span>' +
       '<span class="rChip on">✏️🔢 매일 한글·수학</span>' +
-      '<span class="rChip">🥢 하원 후 수저통·물통</span>';
+      '<span class="rChip">🥢 하원 후 수저통·물통</span>' +
+      '<span class="rChip' + (dow !== 0 ? ' on' : '') + '">📺 월~토 덩이랑 쾡이랑</span>';
 
     var items = ysItemsForToday();
     var doneCnt = 0;
@@ -655,7 +666,7 @@
         '<label>' +
         '<input type="checkbox" data-ysr="' + esc(it.id) + '"' + (ok ? ' checked' : '') + '>' +
         '<span class="rEmoji" aria-hidden="true">' + it.emoji + '</span>' +
-        '<span class="rText">' + esc(it.label) + '</span>' +
+        '<span class="rText">' + esc(it.label) + (it.sub ? '<span class="rSub">' + esc(it.sub) + '</span>' : '') + '</span>' +
         '<span class="rBadge ' + it.tagCls + '">' + esc(it.tag) + '</span>' +
         '</label>' +
         (it.isSupply ? '<button type="button" class="delBtn" data-act="delYsSupply" data-id="' + esc(it.id) + '" aria-label="지우기">×</button>' : '') +
